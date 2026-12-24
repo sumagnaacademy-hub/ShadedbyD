@@ -19,6 +19,11 @@ input,select{min-height:44px;padding:8px 12px;border-radius:12px;border:1px soli
 
 header{background:var(--bg);border-bottom:1px solid var(--line)}
 header .wrap{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;padding-block:14px}
+.huser{display:flex;align-items:center;gap:10px;position:relative}
+button.avatar{width:34px;height:34px;min-height:0;padding:0;border:0;cursor:pointer;font-size:14px}
+.umenu{position:absolute;right:0;top:calc(100% + 8px);z-index:10;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;min-width:200px;display:grid;gap:8px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.umenu-who{display:grid;padding:4px 6px}
+.umenu button{width:100%}
 .brand{display:flex;align-items:center;gap:14px}
 #logo{height:56px;min-width:56px;background:none;color:var(--ink);display:grid;place-items:center;font:500 30px "Hanken Grotesk",sans-serif;flex:none;border:0;padding:0;border-radius:8px}
 #logo img{height:100%;width:auto;display:block}
@@ -41,8 +46,17 @@ header .wrap{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justif
 #tabs svg{width:20px;height:20px;display:none}
 @media(max-width:700px){
  body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+ header{position:sticky;top:0;z-index:5}
+ .huser{order:1}
+ .tools{order:2;width:100%}
+ header .wrap{padding-block:10px;gap:8px 12px;justify-content:flex-start}
+ #logo{height:44px;min-width:44px}
+ #logo img.mono{height:40px}
+ #bname{font-size:22px}
+ .huser .avatar{width:34px;height:34px;font-size:14px}
+ .huser button{min-height:34px;font-size:14px;padding:0 12px}
  #tabs{position:fixed;top:auto;bottom:0;left:0;right:0;border-bottom:0;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
- #tabs .wrap{padding:6px 4px;gap:2px;justify-content:space-around}
+ #tabs .wrap{padding:6px clamp(16px,3vw,32px);gap:4px;justify-content:space-around}
  #tabs button{flex:1;display:grid;justify-items:center;gap:2px;font-size:12px;padding:6px 2px;min-height:56px;border-radius:14px}
  #tabs button[aria-current=page]{background:var(--blush);color:var(--ink)}
  #tabs svg{display:block}
@@ -129,6 +143,8 @@ details{margin-top:14px}summary{cursor:pointer;min-height:44px;display:flex;alig
 .yh h2{margin:0 auto 0 0}
 .yh button.ar{width:44px;padding:0;font-size:20px}
 #find{font-size:18px;max-width:70ch;margin:0 0 16px}
+.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:18px 0}
+.acts button{width:100%}
 .leg{display:flex;gap:18px;font-size:14px;flex-wrap:wrap;margin-bottom:6px}
 .leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 #ch{width:100%;height:280px;display:block}
@@ -152,7 +168,6 @@ tfoot td{font-weight:600;border-bottom:0}
 .bar .t{height:12px;background:var(--card);border-radius:6px;overflow:hidden}
 .bar .t i{display:block;height:100%;border-radius:6px}
 .bar b{font-weight:600;text-align:right}
-.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 8px 8px 18px;border-radius:999px;display:none;gap:12px;align-items:center;z-index:9;max-width:calc(100% - 24px)}
 #toast button{background:var(--rose);color:#fff;border:0}
 
@@ -198,7 +213,7 @@ tfoot td{font-weight:600;border-bottom:0}
   .suser .avatar{background:#f6eef1;color:#0e0c0d;width:40px;height:40px}
   .suser button{background:none;border:0;color:#b9a9ae;font-size:13px;min-height:36px;padding:0 4px;text-decoration:underline}
   /* the top bar no longer needs the logo, avatar or sign out: they live in the side bar */
-  header #logo,header .avatar,header .tools>button{display:none}
+  header #logo,header .huser{display:none}
 }
 
 /* printing / saving as PDF: just the report, on white paper */

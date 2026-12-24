@@ -7,13 +7,12 @@ export default function CalendarTab({ list, F, vy, vm, setVy, setVm, sel, setSel
   const ms = sumBy(list, `${vy}-${pad(vm + 1)}-`)
   const pm = vm ? [vy, vm - 1] : [vy - 1, 11]
   const ps = sumBy(list, `${pm[0]}-${pad(pm[1] + 1)}-`)
-  const worked = Object.values(days).filter(d => d.i > 0).length
   const bd = Object.entries(days).sort((a, b) => b[1].i - a[1].i)[0]
   const ch = ps.i ? Math.round((ms.i - ps.i) / ps.i * 100) : null
   const figs = [
     ['Made this month', F.money(ms.i), F.alt(ms.i)], ['Spent', F.money(ms.o), F.alt(ms.o)],
     ['Profit', F.money(ms.i - ms.o), F.alt(ms.i - ms.o)], ['Saved', F.money(ms.s), F.alt(ms.s)],
-    ['Clients', String(ms.k), worked ? `over ${worked} day${worked > 1 ? 's' : ''} worked` : ''],
+    ['Clients', String(ms.k), ''],
     ['Best day', bd && bd[1].i ? `${+bd[0]} ${MON[vm].slice(0, 3)} · ${F.short(bd[1].i)}` : '—'],
     [`vs ${MON[pm[1]]}`, ch == null ? '—' : (ch >= 0 ? '+' : '−') + Math.abs(ch) + '%'],
   ]

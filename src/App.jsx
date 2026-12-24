@@ -38,13 +38,19 @@ export default function App() {
   useEffect(() => {
     if (!configured) return
     const remember = s => ls.set(LAST_USER, JSON.stringify({ id: s.user.id, email: s.user.email }))
-    supabase.auth.getSession().then(({ data }) => {
-      if (data.session) { remember(data.session); setSession(data.session); return }
-      // Phone is offline and the saved sign-in couldn't be refreshed: open the last user's saved data.
+    // Phone is offline and the saved sign-in couldn't be refreshed: open the last user's saved data.
+    const offlineStart = () => {
       const last = readJSON(LAST_USER, null)
       if (!navigator.onLine && last) setSession({ user: last, offline: true })
       else setSession(null)
-    }).catch(() => setSession(null))
+    }
+    // If the check hangs with no connection, don't leave the app stuck on "Loading…".
+    const timer = setTimeout(() => { if (!navigator.onLine) offlineStart() }, 4000)
+    supabase.auth.getSession().then(({ data }) => {
+      clearTimeout(timer)
+      if (data.session) { remember(data.session); setSession(data.session); return }
+      offlineStart()
+    }).catch(() => { clearTimeout(timer); offlineStart() })
     const { data: sub } = supabase.auth.onAuthStateChange((event, s) => {
       if (s) remember(s)
       if (event === 'SIGNED_OUT') ls.set(LAST_USER, '')
@@ -103,6 +109,15 @@ function Main({ session }) {
   const [vm, setVm] = useState(now.getMonth())
   const [sel, setSel] = useState(todayStr())
   const [who, setWho] = useState('')
+  const [menu, setMenu] = useState(false)
+  const menuRef = useRef(null)
+  // Close the profile menu when tapping anywhere else.
+  useEffect(() => {
+    if (!menu) return
+    const off = e => { if (menuRef.current && !menuRef.current.contains(e.target)) setMenu(false) }
+    document.addEventListener('mousedown', off); document.addEventListener('touchstart', off)
+    return () => { document.removeEventListener('mousedown', off); document.removeEventListener('touchstart', off) }
+  }, [menu])
   const toastTimer = useRef(null)
   const outboxRef = useRef([])
   const flushing = useRef(false)
@@ -326,8 +341,15 @@ function Main({ session }) {
             {Object.keys(F.rates).map(c => <option key={c} value={c}>{c}</option>)}
           </select></label>
           <span className="mut" role="status" style={{ fontSize: 13 }}>{note}</span>
-          <span className="avatar" title={`${profile.name || profile.email} · ${admin ? 'Owner' : 'Staff'}`} aria-label={`Signed in as ${profile.name || profile.email}`}>{(profile.name || profile.email || '?').trim()[0].toUpperCase()}</span>
-          <button onClick={signOut} style={{ minHeight: 36, fontSize: 14 }}>Sign out</button>
+        </div>
+        <div className="huser" ref={menuRef}>
+          <button className="avatar" onClick={() => setMenu(m => !m)} aria-haspopup="menu" aria-expanded={menu} aria-label={`Account for ${profile.name || profile.email}`} title={`${profile.name || profile.email} · ${admin ? 'Owner' : 'Staff'}`}>{(profile.name || profile.email || '?').trim()[0].toUpperCase()}</button>
+          {menu && (
+            <div className="umenu" role="menu">
+              <div className="umenu-who"><b>{profile.name || profile.email}</b><small className="mut">{admin ? 'Owner' : 'Staff'}</small></div>
+              <button role="menuitem" onClick={() => { setMenu(false); signOut() }}>Sign out</button>
+            </div>
+          )}
         </div>
       </div></header>
 
