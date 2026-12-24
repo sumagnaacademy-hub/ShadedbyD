@@ -19,7 +19,11 @@ input,select{min-height:44px;padding:8px 12px;border-radius:12px;border:1px soli
 
 header{background:var(--bg);border-bottom:1px solid var(--line)}
 header .wrap{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;padding-block:14px}
-.huser{display:flex;align-items:center;gap:10px;margin-left:auto}
+.huser{display:flex;align-items:center;gap:10px;position:relative}
+button.avatar{width:34px;height:34px;min-height:0;padding:0;border:0;cursor:pointer;font-size:14px}
+.umenu{position:absolute;right:0;top:calc(100% + 8px);z-index:10;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;min-width:200px;display:grid;gap:8px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.umenu-who{display:grid;padding:4px 6px}
+.umenu button{width:100%}
 .brand{display:flex;align-items:center;gap:14px}
 #logo{height:56px;min-width:56px;background:none;color:var(--ink);display:grid;place-items:center;font:500 30px "Hanken Grotesk",sans-serif;flex:none;border:0;padding:0;border-radius:8px}
 #logo img{height:100%;width:auto;display:block}
@@ -45,7 +49,7 @@ header .wrap{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justif
  header{position:sticky;top:0;z-index:5}
  .huser{order:1}
  .tools{order:2;width:100%}
- header .wrap{padding-block:10px;gap:8px 12px}
+ header .wrap{padding-block:10px;gap:8px 12px;justify-content:flex-start}
  #logo{height:44px;min-width:44px}
  #logo img.mono{height:40px}
  #bname{font-size:22px}
