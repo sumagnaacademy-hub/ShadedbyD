@@ -23,7 +23,15 @@ header .wrap{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justif
 button.avatar{width:34px;height:34px;min-height:0;padding:0;border:0;cursor:pointer;font-size:14px}
 .umenu{position:absolute;right:0;top:calc(100% + 8px);z-index:10;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;min-width:200px;display:grid;gap:8px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
 .umenu-who{display:grid;padding:4px 6px}
-.umenu button{width:100%}
+.umenu button{width:100%;text-align:left;justify-content:flex-start}
+.sharewrap{position:relative;margin-left:auto}
+button.iconbtn{width:44px;height:44px;padding:0;display:grid;place-items:center;flex:none}
+@media(max-width:600px){
+  .mnav{flex-wrap:nowrap;gap:6px}
+  .mnav h1{font-size:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .mnav button{min-height:40px;padding:0 10px;font-size:14px}
+  .mnav button.ar{width:40px;padding:0;font-size:20px;flex:none}
+}
 .brand{display:flex;align-items:center;gap:14px}
 #logo{height:56px;min-width:56px;background:none;color:var(--ink);display:grid;place-items:center;font:500 30px "Hanken Grotesk",sans-serif;flex:none;border:0;padding:0;border-radius:8px}
 #logo img{height:100%;width:auto;display:block}
@@ -45,7 +53,11 @@ button.avatar{width:34px;height:34px;min-height:0;padding:0;border:0;cursor:poin
 #tabs button[aria-current=page]{background:var(--berry);color:#fff}
 #tabs svg{width:20px;height:20px;display:none}
 @media(max-width:700px){
- body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+ /* on phones only the content scrolls, so the header and bottom bar stay put when the address bar moves */
+ html,body{height:100%;overflow:hidden}
+ body{padding-bottom:0}
+ #root{height:100vh;height:100dvh;overflow-y:auto;overscroll-behavior:contain;padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+ .brand>div{display:none}
  header{position:sticky;top:0;z-index:5}
  .huser{order:1}
  .tools{order:2;width:100%}
@@ -220,6 +232,7 @@ tfoot td{font-weight:600;border-bottom:0}
 .print-head{display:none}
 @media print {
   @page{margin:14mm}
+  html,body,#root{height:auto!important;overflow:visible!important}
   :root{color-scheme:light}
   html,body{background:#fff!important;color:#141113!important;padding-left:0!important}
   #side,header,nav#tabs,#toast,.acts,.ar,.yh button,.leg,.print-hide{display:none!important}

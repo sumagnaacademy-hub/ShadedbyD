@@ -5,8 +5,17 @@ export default function ReportTab({ list, F, vy, setVy, vm, business, label, set
   const st = stats(list, vy)
   const notes = reportNotes(list, vy, F, business)
   const [copied, setCopied] = useState('')
+  const [menu, setMenu] = useState(false)
+  const menuRef = useRef(null)
   const sc = F.show
   let prev = null
+  // Close the share menu when tapping anywhere else.
+  useEffect(() => {
+    if (!menu) return
+    const off = e => { if (menuRef.current && !menuRef.current.contains(e.target)) setMenu(false) }
+    document.addEventListener('mousedown', off); document.addEventListener('touchstart', off)
+    return () => { document.removeEventListener('mousedown', off); document.removeEventListener('touchstart', off) }
+  }, [menu])
 
   const bars = (o, tot, col) => {
     const e = Object.entries(o).sort((a, b) => b[1] - a[1])
@@ -18,14 +27,24 @@ export default function ReportTab({ list, F, vy, setVy, vm, business, label, set
     ))
   }
 
-  async function copyReport() {
-    const t = `${settings.name ? settings.name + ' — ' : ''}${vy} report${label ? ' (' + label + ')' : ''}\n\n` + notes.join('\n') +
+  function reportText() {
+    return `${settings.name ? settings.name + ' — ' : ''}${vy} report${label ? ' (' + label + ')' : ''}\n\n` + notes.join('\n') +
       '\n\nMonth, Made, Spent, Profit, Saved, Clients\n' + st.m.map((x, k) => x.n ? `${MON[k]}, ${F.money(x.i)}, ${F.money(x.o)}, ${F.money(x.i - x.o)}, ${F.money(x.s)}, ${x.k}` : '').filter(Boolean).join('\n') +
       '\n\nMade from\n' + Object.entries(st.ci).map(([c, a]) => `${c}: ${F.money(a)}`).join('\n') +
       '\n\nSpent on\n' + Object.entries(st.co).map(([c, a]) => `${c}: ${F.money(a)}`).join('\n')
-    setCopied((await copyText(t)) ? 'Copied' : 'Copy blocked by your browser')
+  }
+  async function copyReport() {
+    setMenu(false)
+    setCopied((await copyText(reportText())) ? 'Copied' : 'Copy blocked by your browser')
+  }
+  async function shareReport() {
+    setMenu(false)
+    if (!navigator.share) { setCopied('Sharing isn’t supported here. Use Copy instead.'); return }
+    try { await navigator.share({ title: `${settings.name} ${vy} report`, text: reportText() }) }
+    catch (e) { if (e?.name !== 'AbortError') setCopied('Couldn’t share the report') }
   }
   function exportPdf() {
+    setMenu(false)
     // The browser's print window can save the page as a PDF. The print styles keep just the report.
     const prev = document.title
     document.title = `${settings.name} ${vy} yearly report${label ? ' - ' + label : ''}`
@@ -34,6 +53,7 @@ export default function ReportTab({ list, F, vy, setVy, vm, business, label, set
   }
 
   async function copyCsv() {
+    setMenu(false)
     const q = v => '"' + String(v).replace(/"/g, '""') + '"'
     const rows = list.filter(t => +t.day.slice(0, 4) === vy).sort((a, b) => a.day.localeCompare(b.day))
       .map(t => [t.day, q(nm(t.user_id)), t.kind === 'in' ? 'Made' : t.kind === 'save' ? 'Saved' : 'Spent', q(t.category), t.amount, t.clients || '', q(t.note || '')].join(','))
@@ -45,7 +65,21 @@ export default function ReportTab({ list, F, vy, setVy, vm, business, label, set
       <div className="print-head"><b>{settings.name}</b> · Yearly report {vy}{label ? ` · ${label}` : ''} · printed {new Date().toLocaleDateString()}</div>
       <div className="yh"><h2>{vy} at a glance</h2>
         <button className="ar" aria-label="Previous year" onClick={() => setVy(vy - 1)}>‹</button>
-        <button className="ar" aria-label="Next year" onClick={() => setVy(vy + 1)}>›</button></div>
+        <button className="ar" aria-label="Next year" onClick={() => setVy(vy + 1)}>›</button>
+        <span className="mut" role="status" style={{ fontSize: 14 }}>{copied}</span>
+        <div className="sharewrap print-hide" ref={menuRef}>
+          <button className="iconbtn" aria-label="Share or export the report" aria-haspopup="menu" aria-expanded={menu} onClick={() => setMenu(m => !m)}>
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 002 2h10a2 2 0 002-2v-5" /></svg>
+          </button>
+          {menu && (
+            <div className="umenu" role="menu">
+              <button role="menuitem" onClick={shareReport}>Share…</button>
+              <button role="menuitem" onClick={exportPdf}>Export as PDF</button>
+              <button role="menuitem" onClick={copyReport}>Copy yearly report</button>
+              <button role="menuitem" onClick={copyCsv}>Copy entries as CSV</button>
+            </div>
+          )}
+        </div></div>
       <p id="find">{!st.act.length ? `Nothing logged in ${vy} yet.` : st.best && st.low && st.best.k !== st.low.k
         ? `${MON[st.best.k]} was the best month (${F.money(st.best.i)} made); ${MON[st.low.k]} was the quietest (${F.money(st.low.i)}). Total made this year: ${F.money(st.I)}.`
         : `Total made in ${vy}: ${F.money(st.I)}.`}</p>
@@ -71,8 +105,6 @@ export default function ReportTab({ list, F, vy, setVy, vm, business, label, set
           <h3 style={{ fontSize: 18, margin: '20px 0 6px' }}>What you spent it on</h3>{bars(st.co, st.O, 'var(--sp)')}
         </div>
       </div>
-      <div className="acts"><button onClick={exportPdf}>Export as PDF</button><button onClick={copyReport}>Copy yearly report</button><button onClick={copyCsv}>Copy entries as CSV</button>
-        <span className="mut" style={{ alignSelf: 'center' }}>{copied}</span></div>
     </div></section>
   )
 }
