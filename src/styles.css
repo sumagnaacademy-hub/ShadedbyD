@@ -27,9 +27,9 @@ button.avatar{width:34px;height:34px;min-height:0;padding:0;border:0;cursor:poin
 .sharewrap{position:relative;margin-left:auto}
 button.iconbtn{width:44px;height:44px;padding:0;display:grid;place-items:center;flex:none}
 @media(max-width:600px){
-  .mnav{flex-wrap:nowrap;gap:6px}
-  .mnav h1{font-size:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-  .mnav button{min-height:40px;padding:0 10px;font-size:14px}
+  .mnav{flex-wrap:nowrap;gap:4px}
+  .mnav h1{font-size:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .mnav button{min-height:40px;padding:0 8px;font-size:13px}
   .mnav button.ar{width:40px;padding:0;font-size:20px;flex:none}
 }
 .brand{display:flex;align-items:center;gap:14px}
@@ -59,7 +59,7 @@ button.iconbtn{width:44px;height:44px;padding:0;display:grid;place-items:center;
  #root{height:100vh;height:100dvh;overflow-y:auto;overscroll-behavior:contain;padding-bottom:calc(72px + env(safe-area-inset-bottom))}
  .brand>div{display:none}
  header{position:sticky;top:0;z-index:5}
- .huser{order:1}
+ .huser{order:1;margin-left:auto}
  .tools{order:2;width:100%}
  header .wrap{padding-block:10px;gap:8px 12px;justify-content:flex-start}
  #logo{height:44px;min-width:44px}
