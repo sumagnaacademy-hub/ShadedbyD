@@ -26,12 +26,6 @@ button.avatar{width:34px;height:34px;min-height:0;padding:0;border:0;cursor:poin
 .umenu button{width:100%;text-align:left;justify-content:flex-start}
 .sharewrap{position:relative;margin-left:auto}
 button.iconbtn{width:44px;height:44px;padding:0;display:grid;place-items:center;flex:none}
-@media(max-width:600px){
-  .mnav{flex-wrap:nowrap;gap:4px}
-  .mnav h1{font-size:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-  .mnav button{min-height:40px;padding:0 8px;font-size:13px}
-  .mnav button.ar{width:40px;padding:0;font-size:20px;flex:none}
-}
 .brand{display:flex;align-items:center;gap:14px}
 #logo{height:56px;min-width:56px;background:none;color:var(--ink);display:grid;place-items:center;font:500 30px "Hanken Grotesk",sans-serif;flex:none;border:0;padding:0;border-radius:8px}
 #logo img{height:100%;width:auto;display:block}
@@ -226,6 +220,14 @@ tfoot td{font-weight:600;border-bottom:0}
   .suser button{background:none;border:0;color:#b9a9ae;font-size:13px;min-height:36px;padding:0 4px;text-decoration:underline}
   /* the top bar no longer needs the logo, avatar or sign out: they live in the side bar */
   header #logo,header .huser{display:none}
+}
+
+/* phone: keep the month title and arrows on one row (placed last so it overrides the rules above) */
+@media(max-width:600px){
+  .mnav{flex-wrap:nowrap;gap:4px}
+  .mnav h1{font-size:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .mnav button{min-height:40px;padding:0 8px;font-size:13px}
+  .mnav button.ar{width:40px;padding:0;font-size:20px;flex:none}
 }
 
 /* printing / saving as PDF: just the report, on white paper */
