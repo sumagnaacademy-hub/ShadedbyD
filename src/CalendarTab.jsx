@@ -57,7 +57,7 @@ export default function CalendarTab({ list, F, vy, vm, setVy, setVm, sel, setSel
               if (k === today) c.push('td'); if (k === sel) c.push('sel'); if (k > today) c.push('fut')
               return (
                 <button key={k} className={c.join(' ')} aria-label={`${d} ${MON[vm]}${x ? `, made ${F.money(x.i)}${x.k ? `, ${x.k} clients` : ''}` : ''}`}
-                  onClick={() => { setSel(k); if (innerWidth < 900) setTimeout(() => panelRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50) }}>
+                  onClick={() => { setSel(k); if (innerWidth < 900) { window.scrollTo({ top: 0, behavior: 'smooth' }); document.getElementById('root')?.scrollTo({ top: 0, behavior: 'smooth' }) } }}>
                   <span className="dn">{d}</span><span className="am">{x && x.i ? F.short(x.i) : ''}</span>
                   {x && x.o ? <i /> : null}{x && x.s ? <i className="sv" /> : null}
                 </button>
